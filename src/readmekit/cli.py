@@ -52,17 +52,23 @@ def render_all(cfg, snap, out_dir, design=None, theme=None):
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(svg)
             written.append(path)
+        for name, svg in getattr(DESIGNS[design], "extras", lambda *a: {})(cfg["profile"], snap, pal).items():
+            path = os.path.join(out_dir, f"{name}-{mode}.svg")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(svg)
+            written.append(path)
     with open(os.path.join(out_dir, "snapshot.json"), "w", encoding="utf-8") as fh:
         json.dump(snap, fh, indent=1, sort_keys=True)
     return design, written
 
 
-def picture(src_dir, panel, alt, link=None):
-    """A <picture> that follows the reader's GitHub theme."""
+def picture(src_dir, panel, alt, link=None, full=True):
+    """A <picture> that follows the reader's GitHub theme. full=False keeps the image's own size."""
+    full = ' width="100%"' if full else ""
     tag = (
         "<picture>"
         f'<source media="(prefers-color-scheme: dark)" srcset="{src_dir}/{panel}-dark.svg">'
-        f'<img src="{src_dir}/{panel}-light.svg" alt="{alt}" width="100%">'
+        f'<img src="{src_dir}/{panel}-light.svg" alt="{alt}"{full}>'
         "</picture>"
     )
     return f'<a href="{link}">{tag}</a>' if link else tag

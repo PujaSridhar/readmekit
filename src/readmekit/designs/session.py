@@ -201,14 +201,60 @@ def session(profile, snap, p):
 
 PANELS = {"session": session}
 
+LINK_SIZE = 15
+
+
+def _link_svg(prefix, label, p, color, title):
+    """One link drawn in the session's font: a small image the README wraps in <a>."""
+    from ..svg import esc
+    cw = LINK_SIZE * 0.6
+    w = round((len(prefix) + len(label)) * cw + 2)
+    h = 26
+    x0 = 1 + len(prefix) * cw
+    body = ""
+    if prefix:
+        body += f'<text x="1" y="17" font-size="{LINK_SIZE}" fill="{p.get("comment", p["muted"])}">{esc(prefix)}</text>'
+    body += (f'<text x="{x0:g}" y="17" font-size="{LINK_SIZE}" fill="{color}">{esc(label)}</text>'
+             f'<line x1="{x0:g}" y1="22.5" x2="{w - 1:g}" y2="22.5" stroke="{color}" '
+             f'stroke-width="1" stroke-dasharray="2 2" opacity=".55"/>')
+    return document(w, h, body, title)
+
+
+def _slug(s):
+    import re
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def link_items(profile):
+    """(file name, prefix, label, url, role) for each link under the drawing."""
+    items = []
+    for proj in profile.get("projects", []):
+        if proj.get("repo"):
+            name = proj["repo"].split("/")[-1]
+            items.append(("repo-" + _slug(name), "~/", name, f"https://github.com/{proj['repo']}", "repo"))
+    for l in profile.get("links", []):
+        items.append(("link-" + _slug(l["label"]), "", l["label"], l["url"], "contact"))
+    return items
+
+
+def extras(profile, snap, p):
+    """Extra images: one per link, so each can be clicked on its own."""
+    out = {}
+    for name, prefix, label, url, role in link_items(profile):
+        color = p.get("bright", p["text"]) if role == "repo" else p["accent"]
+        out[name] = _link_svg(prefix, label, p, color, label)
+    return out
+
 
 def readme(profile, src, picture, snap):
     home = next((l["url"] for l in profile.get("links", []) if l["label"] == "portfolio"), None)
-    projects = [p for p in profile.get("projects", []) if p.get("repo")]
-    repo_links = " · ".join(f'<a href="https://github.com/{p["repo"]}">{p["repo"].split("/")[-1]}</a>'
-                            for p in projects)
     out = [picture(src, "session", f"Terminal session: {profile['name']}", home), ""]
-    if repo_links:
-        out.append(f'<p align="center"><sub>{repo_links}</sub></p>')
-    out.append(f'<p align="center">{contact_links(profile)}</p>')
+    gap = "&nbsp;&nbsp;&nbsp;"
+    items = link_items(profile)
+    repos = [picture(src, n, label, url, full=False) for n, _, label, url, role in items if role == "repo"]
+    contacts = [picture(src, n, label, url, full=False) for n, _, label, url, role in items if role == "contact"]
+    if repos:
+        out.append('<p align="center">' + gap.join(repos) + "</p>")
+    if contacts:
+        out.append('<p align="center">' + gap.join(contacts) + "</p>")
     return "\n".join(out)
