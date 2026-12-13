@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "readmekit"
+version = "0.1.0"
+description = "Draw your GitHub profile README as a terminal session, from your own words and your real commits."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["fonttools>=4.40", "brotli>=1.0"]
+
+[project.scripts]
+readmekit = "readmekit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

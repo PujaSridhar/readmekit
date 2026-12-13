@@ -1,0 +1,102 @@
+# Puja's profile, and the example other people copy.
+# Everything here is written by hand; the numbers come from GitHub.
+
+design = "session"       # session | plain
+theme = "sepia"          # sepia | ivory | ocean | crema | sunflower | mulberry
+exclude_languages = ["Jupyter Notebook", "HTML", "CSS"]
+exclude_repos = []
+
+[profile]
+name = "Puja Sridhar"
+login = "PujaSridhar"
+role = "AI engineer who writes systems code"
+location = "Bengaluru, India"
+timezone = "+05:30"     # shows the last commit on your own clock
+now = "building agents and the pipelines they run on"
+limitation = "still working on Turing's question"
+prompt = "Cogsworth@linux ~ %"
+username = "puja"
+# The first command of the session. `about` is the one my portfolio answers to.
+intro = "about"
+# Your .plan, shown under the first command. Write it yourself; blank line = new paragraph.
+plan = """
+Babbage imagined the machine. Lovelace saw what it could become.
+Turing asked if it could think. I'm still working on the answer.
+
+Lately: Agent Black Box, because coding agents spend money like it isn't
+theirs (it isn't). Training a model that turns one photo of a garment
+into 3D. And an offline reading aid for blind readers, starting with Kannada.
+"""
+# Repos whose commits may show in the git log block. Private repos never show,
+# whatever this list says: only commits from public repos are drawn.
+log_per_repo = 2        # at most this many lines from one repo
+log_repos = ["agent-blackbox", "CausalCrew", "PujaSridhar.github.io", "magicgarment",
+             "finsight", "reading-aid", "silhouette", "posthog-impact-dashboard",
+             "LocalLens", "Lexai", "Graveyard-Shift", "Notary"]
+# A note beside a slot of the commit clock, keyed by the slot's start hour.
+clock_notes = { "0" = "one memory allocator, compiled to WebAssembly at 2am" }
+# Lines for `tail ~/.log` (also in the portfolio: Biking, Baking, Basketball, Painting), from the [ACTIVE PROCESSES] of my portfolio's log.
+processes = [
+  "◉ Chess            — I will out-think you and be nice about it",
+  "◉ Cooking          — Karnataka base. pineapple gojju on a Tuesday. no rules.",
+  "◉ Ultimate Frisbee — surprisingly aggressive for my height",
+  "◉ Embroidery       — precision work. patience loaded.",
+  "◉ Gardening        — I grow things. plants and codebases.",
+]
+motd = [
+  "Babbage imagined the machine. Lovelace saw what it could become.",
+  "Turing asked if it could think. I'm still working on the answer.",
+]
+education = ["MS Computer Science, Rutgers University (2026)", "BE AI & ML, BMSIT&M Bangalore"]
+focus = ["agents", "rag", "data pipelines", "systems in C", "webassembly", "fine-tuning"]
+stack = ["Python", "C", "SQL", "PyTorch", "FastAPI", "Airflow", "dbt", "PostgreSQL", "Redis", "React", "WebAssembly", "Docker"]
+
+[[profile.projects]]
+name = "Agent Black Box"
+repo = "PujaSridhar/agent-blackbox"
+blurb = "Reads the trace a coding agent already writes and shows cost and wasted work."
+metric = "82% of its flags matched a published study's waste labels (5,763 runs)"
+
+[[profile.projects]]
+name = "Causal Crew"
+repo = "PujaSridhar/CausalCrew"
+blurb = "Checks whether a moved metric is real, then sends an investigator agent after each lead."
+metric = "Top 5, Data & AI Hackathon 2026"
+
+[[profile.projects]]
+name = "Cogsworth Protocol"
+repo = "PujaSridhar/PujaSridhar.github.io"
+blurb = "A portfolio you type into: C demos compiled to WebAssembly and an assistant grounded in my work."
+metric = "Own fine-tuned 0.5B model, opt-in beside the default Gemini assistant"
+
+[[profile.projects]]
+name = "Impact Dashboard"
+repo = "PujaSridhar/posthog-impact-dashboard"
+blurb = "Turns raw GitHub activity into a fair, comparable impact score."
+metric = "Airflow to dbt to PostgreSQL daily, served by FastAPI with Redis"
+
+[[profile.projects]]
+name = "LexAI"
+repo = "PujaSridhar/Lexai"
+blurb = "Five agents read a contract, flag predatory terms and suggest counter-wording."
+metric = "15 to 25 seconds per contract"
+
+[[profile.links]]
+label = "portfolio"
+url = "https://PujaSridhar.github.io"
+
+[[profile.links]]
+label = "blog"
+url = "https://PujaSridhar.github.io/blog"
+
+[[profile.links]]
+label = "linkedin"
+url = "https://www.linkedin.com/in/pujasridhar/"
+
+[[profile.links]]
+label = "email"
+url = "mailto:pujasridhar28@gmail.com"
+
+[[profile.links]]
+label = "resume"
+url = "https://drive.google.com/file/d/1XrZ5vb9nad2WnyswQOYPBe3D7speSn6T/view"

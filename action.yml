@@ -1,0 +1,62 @@
+name: readmekit
+description: Draw your GitHub profile README as a terminal session, from your own words and your real commits.
+author: Puja Sridhar
+branding:
+  icon: terminal
+  color: orange
+
+inputs:
+  config:
+    description: Path to your profile.toml.
+    default: profile.toml
+  out:
+    description: Folder the SVGs are written to.
+    default: assets/readmekit
+  readme:
+    description: README whose readmekit block is rewritten.
+    default: README.md
+  token:
+    description: Token for reading your public GitHub activity. The workflow's own token is enough.
+    default: ${{ github.token }}
+  commit:
+    description: Commit and push the result when it changed ("true" or "false").
+    default: "true"
+  commit_message:
+    description: Message for that commit.
+    default: "readme: refresh terminal session"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install
+      shell: bash
+      run: python -m pip install --quiet "fonttools>=4.40" "brotli>=1.0"
+    - name: Draw
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        PYTHONPATH: ${{ github.action_path }}/src
+        CFG: ${{ inputs.config }}
+        OUT: ${{ inputs.out }}
+        README: ${{ inputs.readme }}
+      run: python -m readmekit --config "$CFG" --out "$OUT" --readme "$README"
+    - name: Commit
+      if: inputs.commit == 'true'
+      shell: bash
+      env:
+        OUT: ${{ inputs.out }}
+        README: ${{ inputs.readme }}
+        MSG: ${{ inputs.commit_message }}
+      run: |
+        git add -- "$OUT" "$README"
+        if git diff --cached --quiet; then
+          echo "Nothing changed."
+          exit 0
+        fi
+        git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "$MSG"
+        git push
